@@ -1,4 +1,4 @@
-# Simple Array Sum
+# Compare the Triplets
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -63,7 +63,7 @@ The second line contains <em>3</em> space-separated integers, <em>b[0]</em>, <em
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-29T16:40:23.205Z  
+**Submitted:** 2026-11-29T16:52:27.123Z  
 
 ```java
 import java.io.*;
@@ -81,19 +81,40 @@ import static java.util.stream.Collectors.toList;
 class Result {
 
     /*
-     * Complete the 'simpleArraySum' function below.
+     * Complete the 'compareTriplets' function below.
      *
-     * The function is expected to return an INTEGER.
-     * The function accepts INTEGER_ARRAY ar as parameter.
+     * The function is expected to return an INTEGER_ARRAY.
+     * The function accepts following parameters:
+     *  1. INTEGER_ARRAY a
+     *  2. INTEGER_ARRAY b
      */
 
-    public static int simpleArraySum(List<Integer> ar) {
-        int sum=0;
-     for(int i=0;i<ar.size();i++){
-        sum+=ar.get(i);
-     }
-     return sum;
-
+    public static List<Integer> compareTriplets(List<Integer> a, List<Integer> b) {
+        ArrayList<Integer> c=new ArrayList<>();
+        int i=0;
+        int sum1=0;
+        int sum2=0;
+        
+while(i<a.size() && i<b.size()){
+    
+    if(a.get(i)<b.get(i)){
+        sum2+=1;
+        i++;
+    }
+    else if(a.get(i)>b.get(i)){
+        sum1+=1;
+        i++;
+    }
+    else{
+        sum1+=0;
+        sum2+=0;
+        i++;
+    }
+     
+}
+c.add(sum1);
+c.add(sum2);
+return c;
     }
 
 }
@@ -103,16 +124,22 @@ public class Solution {
         BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(System.in));
         BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
 
-        int arCount = Integer.parseInt(bufferedReader.readLine().trim());
-
-        List<Integer> ar = Stream.of(bufferedReader.readLine().replaceAll("\\s+$", "").split(" "))
+        List<Integer> a = Stream.of(bufferedReader.readLine().replaceAll("\\s+$", "").split(" "))
             .map(Integer::parseInt)
             .collect(toList());
 
-        int result = Result.simpleArraySum(ar);
+        List<Integer> b = Stream.of(bufferedReader.readLine().replaceAll("\\s+$", "").split(" "))
+            .map(Integer::parseInt)
+            .collect(toList());
 
-        bufferedWriter.write(String.valueOf(result));
-        bufferedWriter.newLine();
+        List<Integer> result = Result.compareTriplets(a, b);
+
+        bufferedWriter.write(
+            result.stream()
+                .map(Object::toString)
+                .collect(joining(" "))
+            + "\n"
+        );
 
         bufferedReader.close();
         bufferedWriter.close();
